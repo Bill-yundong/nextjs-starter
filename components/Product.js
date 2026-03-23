@@ -2,6 +2,8 @@ import Image from 'next/image';
 
 export default function Product({ product }) {
   const { name, description, price, image, category } = product;
+  const imageSrc = image && image.trim() !== '' ? image : '/images/placeholder.svg';
+  const isExternalImage = imageSrc.startsWith('http');
 
   return (
     <div
@@ -13,8 +15,9 @@ export default function Product({ product }) {
         width={250}
         height={250}
         objectFit="cover"
-        src={image}
+        src={imageSrc}
         alt={name}
+        unoptimized={isExternalImage}
       />
       <div className="px-6 py-4">
         <div className="font-bold text-xl mb-2">{name}</div>
